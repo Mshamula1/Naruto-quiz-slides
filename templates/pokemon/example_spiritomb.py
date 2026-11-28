@@ -1,4 +1,4 @@
-# Spiritomb — Poké Pop v2. (scene clipped to disc, hero pops out). Generic objects only.
+# Spiritomb — Poké Pop v2, 6 hard clues. (scene clipped to disc, hero pops out). Generic objects only.
 import random
 O = 'stroke="#1d2c5e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"'
 o = 'stroke="#1d2c5e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"'
@@ -150,3 +150,5 @@ SLIDES = [
  f'''<path d="M420 860 L440 790 H560 L580 860Z" fill="url(#gStone)" {O}/><path d="M500 790 L510 820 L495 860" stroke="#e0b3ff" stroke-width="6" fill="none"/>''',
  'A Ghost/Dark Pokémon <em>formed from 108 spirits</em>.'),
 ]
+
+SLIDES = SLIDES[:6]  # 6 hard clues; the easy ones (fissure, 108 spirits) dropped

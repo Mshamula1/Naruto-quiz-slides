@@ -51,4 +51,4 @@
 ## POKÉMON (since 2026-11-28; posts at 12 PM and 8 PM ET)
 | Date | Time | Answer & clues |
 |---|---|---|
-| 2026-11-29 | 11:50 AM ET (GYM BATTLE) | **Spiritomb** (Ghost/Dark, Gen IV) — clues: Sinnoh dex #108, weighs ~108 kg · Legends: Arceus wisp hunt across Hisui · appears after 32 Underground chats · Odd Keystone goes in the Hallowed Tower on Route 209 · sealed as punishment for misdeeds 500 years ago · "the Forbidden Pokémon" · bound to a fissure in an odd keystone · Ghost/Dark, formed from 108 spirits |
+| 2026-11-29 | 11:50 AM ET (GYM BATTLE) | **Spiritomb** (Ghost/Dark, Gen IV) — 6 hard clues: Sinnoh dex #108, weighs ~108 kg · Legends: Arceus wisp hunt across Hisui · appears after 32 Underground chats · Odd Keystone goes in the Hallowed Tower on Route 209 · sealed as punishment for misdeeds 500 years ago · "the Forbidden Pokémon" |

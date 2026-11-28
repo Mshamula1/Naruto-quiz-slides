@@ -1,6 +1,6 @@
 # "Guess That Pokémon" — "Poké Pop" slide builder (v2, owner asked for Pokémon colors + more pop, 2026-11-28).
 # usage: python3 build.py spec.py out.html
-#   spec.py defines SLIDES = [(scene_svg, hero_svg, clue_html), ...]  (exactly 8, hardest first)
+#   spec.py defines SLIDES = [(scene_svg, hero_svg, clue_html), ...]  (exactly 6, ALL hard)
 #   Both SVG layers use a 1000x1000 viewBox. The spotlight disc is centred at (500,500), r=420.
 #   scene = background painting, clipped to the disc.  hero = the main object, NOT clipped (it may pop out of the disc).
 #   Use the shared gradients/filters from DEFS below (url(#gGold), url(#sh) ...). Outline colour: INK.
@@ -9,9 +9,9 @@ import sys, os, runpy
 HERE = os.path.dirname(os.path.abspath(__file__))
 F = 'file://' + os.path.join(HERE, 'fonts')
 RED, YEL, BLUE, DBLUE, INK, WHITE = '#e3350d', '#ffcb05', '#2a75bb', '#1b4f9c', '#1d2c5e', '#ffffff'
-NUMS = ["01 · HARDEST", "02", "03", "04", "05", "06", "07", "08 · EASIEST"]
-RANKS = ["CHAMPION", "ELITE FOUR", "GYM LEADER", "ACE TRAINER", "BADGE HUNTER", "ROOKIE", "YOUNGSTER", "NO STARTER YET"]
-SWIPE = ["SWIPE →"] * 6 + ["LAST CLUE →", "REVEAL →"]
+NUMS = ["01", "02", "03", "04", "05", "06 · LAST ONE"]
+RANKS = ["CHAMPION", "ELITE FOUR", "GYM LEADER", "ACE TRAINER", "ROOKIE", "NO STARTER YET"]
+SWIPE = ["SWIPE →"] * 4 + ["LAST CLUE →", "REVEAL →"]
 
 CSS = '''<style>
 @font-face{font-family:Lilita;src:url(%(F)s/lilita-one-latin-400-normal.woff2)}
@@ -36,7 +36,7 @@ body{background:#000}
 .card .clue{position:absolute;left:52px;right:52px;top:70px;bottom:40px;display:flex;align-items:center;font-family:Rubik;font-weight:800;font-size:66px;line-height:1.15;color:#1d2c5e;text-transform:uppercase}
 .card .clue em{font-style:normal;color:#fff;background:#e3350d;padding:0 12px;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .prog{position:absolute;left:0;right:0;top:1728px;display:flex;justify-content:center;gap:16px}
-.prog i{width:34px;height:34px;border-radius:50%%;background:#fff;border:6px solid #1d2c5e}
+.prog i{width:40px;height:40px;border-radius:50%%;background:#fff;border:6px solid #1d2c5e}
 .prog i.on{background:#ffcb05}.prog i.now{background:#e3350d;transform:scale(1.25)}
 .foot{position:absolute;left:56px;right:56px;top:1800px;display:flex;justify-content:space-between;font-family:Lilita;font-size:42px}
 .foot span{color:#ffcb05}
@@ -87,9 +87,9 @@ def base(inner):
     return f'<section class="slide"><div class="rays"></div><div class="vig"></div><div class="dots"></div>{inner}</section>\n'
 
 def clue_slide(i, scene, hero, clue):
-    prog = ''.join('<i class="%s"></i>' % ('now' if k == i else 'on' if k < i else '') for k in range(8))
+    prog = ''.join('<i class="%s"></i>' % ('now' if k == i else 'on' if k < i else '') for k in range(6))
     return base(f'''
-  <div class="tag outl">CLUE <b>{i+1}</b>/8</div>
+  <div class="tag outl">CLUE <b>{i+1}</b>/6</div>
   <div class="brand outl">GUESS THAT<small>POKÉMON</small></div>
   {spot(scene, hero)}
   <div class="card"><div class="num">{NUMS[i]}</div><div class="clue"><div>{clue}</div></div></div>
@@ -111,7 +111,7 @@ def cover():
     <div class="outl" style="font-size:150px;color:#fff">GUESS THAT</div>
     <div style="font-size:210px;color:#ffcb05;text-shadow:0 8px 0 #1d2c5e,0 -8px 0 #1d2c5e,8px 0 0 #1d2c5e,-8px 0 0 #1d2c5e,6px 6px 0 #1d2c5e,-6px 6px 0 #1d2c5e,6px -6px 0 #1d2c5e,-6px -6px 0 #1d2c5e,0 20px 0 #e3350d,0 26px 0 #1d2c5e">POKÉMON</div></div>
   <svg class="art" style="top:560px;left:90px;width:900px;height:900px" viewBox="0 0 1000 1000">{BURST}<circle cx="500" cy="500" r="420" fill="url(#gDisc)" stroke="#1d2c5e" stroke-width="12"/><g clip-path="url(#disc)">{scene}</g><circle cx="500" cy="500" r="420" fill="none" stroke="#1d2c5e" stroke-width="12"/><path d="M190 330 A340 340 0 0 1 380 150" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".7"/><g filter="url(#soft)">{hero}</g></svg>
-  <div style="position:absolute;top:1495px;left:0;right:0;text-align:center"><span style="display:inline-block;background:#e3350d;color:#fff;border:8px solid #1d2c5e;font-family:Lilita;font-size:64px;padding:6px 44px 12px;border-radius:999px;transform:rotate(-3deg);box-shadow:0 12px 0 #1d2c5e">8 clues · hardest first</span></div>
+  <div style="position:absolute;top:1495px;left:0;right:0;text-align:center"><span style="display:inline-block;background:#e3350d;color:#fff;border:8px solid #1d2c5e;font-family:Lilita;font-size:64px;padding:6px 44px 12px;border-radius:999px;transform:rotate(-3deg);box-shadow:0 12px 0 #1d2c5e">6 clues · all HARD</span></div>
   <div class="outl" style="position:absolute;top:1660px;left:0;right:0;text-align:center;font-family:Lilita;font-size:64px;color:#fff">only REAL trainers get it on <span style="color:#ffcb05">clue 1</span></div>
   <div class="outl" style="position:absolute;top:1790px;left:0;right:0;text-align:center;font-family:Lilita;font-size:48px;color:#ffcb05">swipe →</div>''')
 
@@ -131,6 +131,6 @@ def final():
 
 if __name__ == '__main__':
     spec = runpy.run_path(sys.argv[1], init_globals=dict(RED=RED, YEL=YEL, BLUE=BLUE, DBLUE=DBLUE, INK=INK, WHITE=WHITE, STAR=STAR))
-    slides = spec['SLIDES']; assert len(slides) == 8, 'need exactly 8 clues'
+    slides = spec['SLIDES']; assert len(slides) == 6, 'need exactly 6 clues'
     body = cover() + ''.join(clue_slide(i, s, h, c) for i, (s, h, c) in enumerate(slides)) + final()
     open(sys.argv[2], 'w').write('<!DOCTYPE html><html><head><meta charset="utf-8">' + CSS + '</head><body>' + DEFS + body + '</body></html>')
